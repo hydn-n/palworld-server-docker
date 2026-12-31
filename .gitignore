@@ -3,4 +3,5 @@ palworld
 !charts/*
 values*.yaml
 .env
+world.env
 .vscode
