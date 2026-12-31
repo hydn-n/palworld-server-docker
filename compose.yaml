@@ -1,4 +1,5 @@
 ---
+# Copy world.env.example to world.env for gameplay settings. Secrets live in .env.
 services:
   palworld:
     image: thijsvanloef/palworld-server-docker:latest
@@ -9,11 +10,14 @@ services:
       - 8211:8211/udp
       # - 27015:27015/udp  # Required if you want your server to show up in the community servers tab
       # - 8212:8212/tcp  # REST API enabled port, enabled by default. DO NOT PORT FORWARD THIS.
+    env_file:
+      - path: world.env
+        required: false
     environment:
       PUID: 1000
       PGID: 1000
       PORT: 8211  # Optional but recommended
-      PLAYERS: 16  # Optional but recommended
+      PLAYERS: 4  # Optional but recommended
       SERVER_PASSWORD: ${SERVER_PASSWORD:?set SERVER_PASSWORD in .env} # Optional but recommended
       REST_API_ENABLED: true
       REST_API_PORT: 8212
