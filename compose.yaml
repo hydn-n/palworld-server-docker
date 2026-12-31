@@ -7,23 +7,31 @@ services:
     stop_grace_period: 30s  # Set to however long you are willing to wait for the container to gracefully stop
     ports:
       - 8211:8211/udp
-      - 27015:27015/udp  # Required if you want your server to show up in the community servers tab
+      # - 27015:27015/udp  # Required if you want your server to show up in the community servers tab
       # - 8212:8212/tcp  # REST API enabled port, enabled by default. DO NOT PORT FORWARD THIS.
     environment:
       PUID: 1000
       PGID: 1000
       PORT: 8211  # Optional but recommended
       PLAYERS: 16  # Optional but recommended
-      SERVER_PASSWORD: "worldofpals"  # Optional but recommended
+      SERVER_PASSWORD: ${SERVER_PASSWORD:?set SERVER_PASSWORD in .env} # Optional but recommended
       REST_API_ENABLED: true
       REST_API_PORT: 8212
-      TZ: "UTC"
-      ADMIN_PASSWORD: "adminPasswordHere"
+      TZ: "America/Toronto"
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?set ADMIN_PASSWORD in .env}
       COMMUNITY: false  # Enable this if you want your server to show up in the community servers tab, USE WITH SERVER_PASSWORD!
       # PUBLIC_PORT: 8211 # If enabling community server and using a different public port you must change this
-      SERVER_NAME: "palworld-server-docker by Thijs van Loef"
-      SERVER_DESCRIPTION: "palworld-server-docker by Thijs van Loef"
+      SERVER_NAME: ${SERVER_NAME:?set SERVER_NAME in .env} 
+      SERVER_DESCRIPTION: ""
       CROSSPLAY_PLATFORMS: "(Steam,Xbox,PS5,Mac)"
       LOG_LEVEL: "INFO"  # DEBUG/INFO/WARN/ERROR. Please be aware that DEBUG will log all command arguments, including secrets, to the logs. Share with caution.
+      AUTO_PAUSE_ENABLED: "true"
+      ENABLE_PLAYER_LOGGING: "true"   # required
+      AUTO_PAUSE_TIMEOUT_EST: "180"   # seconds after the last player leaves
+    cap_add:
+      - NET_RAW
+      - NET_ADMIN
     volumes:
       - ./palworld:/palworld/
+    extra_hosts:
+      - "o1291919.ingest.us.sentry.io:0.0.0.0"
